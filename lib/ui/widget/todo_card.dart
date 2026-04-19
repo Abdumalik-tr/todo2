@@ -5,9 +5,15 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 class TodoCard extends StatefulWidget {
-  const TodoCard({super.key, required this.todo,required this.edit});
+  const TodoCard({
+    super.key,
+    required this.todo,
+    required this.edit,
+    required this.delete,
+  });
   final TodoModel todo;
   final VoidCallback edit;
+  final VoidCallback delete;
 
   @override
   State<TodoCard> createState() => _TodoCardState();
@@ -68,9 +74,31 @@ class _TodoCardState extends State<TodoCard> {
                             child: Icon(Icons.edit),
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.all(6.0),
-                          child: Icon(Icons.delete),
+                        InkWell(
+                          onTap: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  title: Text('Are you sure?'),
+                                  actions: [
+                                    ElevatedButton(
+                                      onPressed: () {
+                                        widget.delete();
+                                        Navigator.pop(context);
+                                      },
+                                      child: Text('Delete'),
+                                    ),
+                                    ElevatedButton(onPressed: (){Navigator.pop(context);}, child: Text('Cancel'))
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(6.0),
+                            child: Icon(Icons.delete),
+                          ),
                         ),
                       ],
                     ),

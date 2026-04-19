@@ -11,9 +11,7 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
-  List<TodoModel> todos = [
-  
-  ];
+  List<TodoModel> todos = [];
 
   @override
   Widget build(BuildContext context) {
@@ -23,27 +21,49 @@ class _MainPageState extends State<MainPage> {
         child: Column(
           children: [
             Expanded(
-              child: ListView.builder(
+              child: todos.isNotEmpty? ListView.builder(
                 itemCount: todos.length,
                 itemBuilder: (context, index) {
-                  return TodoCard(todo: todos[index], edit: ( ) {
-                  });
+                  return TodoCard(
+                    todo: todos[index],
+                    edit: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              AddTodoPage(todoModel: todos[index]),
+                        ),
+                      ).then((todo) {
+                        if (todo != null) {
+                          setState(() {
+                            todos[index] = todo;
+                          });
+                        }
+                      });
+                    },
+                    delete: () {
+                      setState(() {
+                        todos.removeAt(index);
+                      });
+                    },
+                  );
                 },
-              ),
+              ) : Center(child: Text('Empty'))
             ),
           ],
-          
         ),
       ),
-      floatingActionButton: FloatingActionButton(   
+      floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => AddTodoPage()),
           ).then((todo) {
-            setState(() {
-              todos.add(todo);
-            });
+            if (todo != null) {
+              setState(() {
+                todos.add(todo);
+              });
+            }
           });
         },
         child: Icon(Icons.add),

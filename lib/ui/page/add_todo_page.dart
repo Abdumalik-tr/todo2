@@ -7,18 +7,30 @@ import 'package:todo2/model/todo_model.dart';
 import 'package:todo2/ui/widget/color.dart';
 
 class AddTodoPage extends StatefulWidget {
-  const AddTodoPage({Key? key}) : super(key: key);
+  const AddTodoPage({Key? key, this.todoModel}) : super(key: key);
+
+  final TodoModel? todoModel;
 
   @override
   State<AddTodoPage> createState() => _AddTodoPageState();
 }
 
-class _AddTodoPageState extends State<AddTodoPage> {              
+class _AddTodoPageState extends State<AddTodoPage> {
   XFile? image;
   int? date;
-  TodoModel? todo;
   TextEditingController titleController = TextEditingController();
   TextEditingController descController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    titleController.text = widget.todoModel?.title ?? '';
+    descController.text = widget.todoModel?.description ?? '';
+    date = widget.todoModel?.date;
+    if (widget.todoModel?.image != null) {
+      image = XFile(widget.todoModel!.image!);
+    } 
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +154,10 @@ class _AddTodoPageState extends State<AddTodoPage> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 alignment: Alignment.center,
-                child: Text(style: TextStyle(fontSize: 16), todo != null ? 'Edit' : 'Add'),
+                child: Text(
+                  style: TextStyle(fontSize: 16),
+                  widget.todoModel != null ? 'Edit' : 'Add',
+                ),
               ),
             ),
           ],
